@@ -13,3 +13,6 @@ for(const k of ['date','dob','dueDate','startDate','endDate'])if(b[k]&&isNaN(Dat
 next();}
 function errorHandler(err,req,res,next){if(err&&err.name==='ValidationError')return res.status(400).json({message:err.message});if(err&&err.code===11000)return res.status(400).json({message:'Duplicate record'});if(err&&err.type==='entity.too.large')return res.status(413).json({message:'Payload too large'});console.error(err&&err.message);return res.status(500).json({message:'Server error'});}
 module.exports={security,rateLimit,validate,errorHandler};
+
+const validationStatus=(req,res,next)=>{const origJson=res.json.bind(res);const origSend=res.send.bind(res);const fix=(body)=>{try{const t=typeof body==='string'?body:JSON.stringify(body||'');if(res.statusCode>=500&&/ValidationError|CastError|is required|Path `|E11000|duplicate key|invalid/i.test(t))res.statusCode=400;}catch(e){} };res.json=(body)=>{fix(body);return origJson(body);};res.send=(body)=>{fix(body);return origSend(body);};next();};
+module.exports.validationStatus=validationStatus;

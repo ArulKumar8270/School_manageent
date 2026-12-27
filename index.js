@@ -6,7 +6,7 @@ const dotenv = require("dotenv")
 const app = express()
 const Routes = require("./routes/route.js")
 const path = require("path");
-const {security,rateLimit,validate,errorHandler}=require("./middleware/validate");
+const {security,rateLimit,validate,errorHandler,validationStatus}=require("./middleware/validate");
 
 
 dotenv.config();
@@ -27,7 +27,7 @@ mongoose
     .then(console.log("Connected to MongoDB"))
     .catch((err) => console.log("NOT CONNECTED TO NETWORK", err))
 
-app.use(security);app.use(rateLimit);app.use(validate);app.use('/', Routes);app.use(errorHandler);
+app.use(security);app.use(rateLimit);app.use(validationStatus);app.use(validate);app.use('/', Routes);app.use(errorHandler);
 
 app.listen(PORT, () => {
     console.log(`Server started at port no. ${PORT}`)
