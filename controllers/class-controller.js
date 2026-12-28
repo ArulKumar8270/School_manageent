@@ -102,4 +102,5 @@ const deleteSclasses = async (req, res) => {
 }
 
 
-module.exports = { sclassCreate, sclassList, deleteSclass, deleteSclasses, getSclassDetail, getSclassStudents };
+const updateSclass = async (req,res)=>{ try{ if(!req.body.sclassName) return res.status(400).json({message:'sclassName is required'}); const r=await Sclass.findByIdAndUpdate(req.params.id,{sclassName:req.body.sclassName},{new:true}); if(!r) return res.status(404).json({message:'Class not found'}); res.send(r);}catch(err){res.status(500).json(err);} };
+module.exports = { sclassCreate, sclassList, deleteSclass, deleteSclasses, getSclassDetail, getSclassStudents, updateSclass };

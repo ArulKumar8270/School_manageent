@@ -4,7 +4,7 @@ const { adminRegister, adminLogIn, getAdminDetail, updateAdmin, getAdminDetails 
 
 // const { adminRegister, adminLogIn, getAdminDetail, deleteAdmin} = require('../controllers/admin-controller.js');
 
-const { sclassCreate, sclassList, deleteSclass, deleteSclasses, getSclassDetail, getSclassStudents } = require('../controllers/class-controller.js');
+const { sclassCreate, sclassList, deleteSclass, deleteSclasses, updateSclass, getSclassDetail, getSclassStudents } = require('../controllers/class-controller.js');
 const { complainCreate, complainList } = require('../controllers/complain-controller.js');
 const { noticeCreate, noticeList, deleteNotices, deleteNotice, updateNotice } = require('../controllers/notice-controller.js');
 const {
@@ -140,6 +140,7 @@ router.get("/Sclass/:id", getSclassDetail)
 router.get("/Sclass/Students/:id", getSclassStudents)
 router.delete("/Sclasses/:id", deleteSclasses)
 router.delete("/Sclass/:id", deleteSclass)
+router.put('/Sclass/:id', updateSclass);
 
 // Subject
 router.post('/SubjectCreate', subjectCreate);
@@ -164,6 +165,7 @@ router.delete("/gallery/:id", deleteGallery);
 
 router.post("/feesCreate", collectFees);
 router.get("/feesList/:id", getFeesDetail);
+router.get("/feesBySchool/:id", getFeesBySchool);
 router.get("/fees/:id", getFeesBySchool);
 router.put("/fees/:id", updateFees);
 router.delete("/fees/:id", deleteFees);

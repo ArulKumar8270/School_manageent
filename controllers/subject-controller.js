@@ -4,14 +4,14 @@ const Student = require('../models/studentSchema.js');
 
 const subjectCreate = async (req, res) => {
     try {
-        const subjects = req.body.subjects.map((subject) => ({
+        if (!Array.isArray(req.body.subjects) || !req.body.subjects.length || !req.body.sclassName || !req.body.adminID) return res.status(400).json({message:'subjects, sclassName and adminID are required'}); const subjects = req.body.subjects.map((subject) => ({
             subName: subject.subName,
             subCode: subject.subCode,
             sessions: subject.sessions,
         }));
 
         const existingSubjectBySubCode = await Subject.findOne({
-            'subjects.subCode': subjects[0].subCode,
+            subCode: subjects[0].subCode,
             school: req.body.adminID,
         });
 
