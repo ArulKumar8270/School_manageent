@@ -183,7 +183,7 @@ const studentAttendance = async (req, res) => {
             return res.send({ message: 'Student not found' });
         }
 
-        const subject = await Subject.findById(subName);
+        const subject = await Subject.findById(subName); if (!subject) return res.status(404).send({message:'Subject not found'});
 
         const existingAttendance = student.attendance.find(
             (a) =>
