@@ -96,7 +96,7 @@ const updateTeacherSubject = async (req, res) => {
             { new: true }
         );
 
-        await Subject.findByIdAndUpdate(teachSubject, { teacher: updatedTeacher._id });
+        if (!updatedTeacher) return res.status(404).send({message:'Teacher not found'}); await Subject.findByIdAndUpdate(teachSubject, { teacher: updatedTeacher._id });
 
         res.send(updatedTeacher);
     } catch (error) {
