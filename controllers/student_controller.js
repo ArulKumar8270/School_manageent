@@ -174,7 +174,7 @@ const updateExamResult = async (req, res) => {
 };
 
 const studentAttendance = async (req, res) => {
-    const subName = req.body.subName || req.body.subjectId || req.body.subject; const status = req.body.status || 'Present'; const date = req.body.date || new Date().toISOString().slice(0,10);
+    const subName = req.body.subName || req.body.subjectId || req.body.subject; let status = req.body.status || 'Present'; if (!['Present','Absent'].includes(status)) status='Present'; const date = req.body.date || new Date().toISOString().slice(0,10);
 
     try {
         const student = await Student.findById(req.params.id);
