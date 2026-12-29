@@ -21,10 +21,10 @@ const Complain = require('../models/complainSchema.js');
 //         const existingSchool = await Admin.findOne({ schoolName: req.body.schoolName });
 
 //         if (existingAdminByEmail) {
-//             res.send({ message: 'Email already exists' });
+//             res.status(409).send({ message: 'Email already exists' });
 //         }
 //         else if (existingSchool) {
-//             res.send({ message: 'School name already exists' });
+//             res.status(409).send({ message: 'School name already exists' });
 //         }
 //         else {
 //             let result = await admin.save();
@@ -45,18 +45,19 @@ const Complain = require('../models/complainSchema.js');
 //                 admin.password = undefined;
 //                 res.send(admin);
 //             } else {
-//                 res.send({ message: "Invalid password" });
+//                 res.status(401).send({ message: "Invalid password" });
 //             }
 //         } else {
-//             res.send({ message: "User not found" });
+//             res.status(404).send({ message: "User not found" });
 //         }
 //     } else {
-//         res.send({ message: "Email and password are required" });
+//         res.status(400).send({ message: "Email and password are required" });
 //     }
 // };
 
 const adminRegister = async (req, res) => {
     try {
+        if (!req.body.name || !req.body.schoolName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(req.body.email || '') || !req.body.password || req.body.password.length < 6) { return res.status(400).send({ message: 'Valid name, schoolName, email and password (min 6) are required' }); }
         const admin = new Admin({
             ...req.body
         });
@@ -65,10 +66,10 @@ const adminRegister = async (req, res) => {
         const existingSchool = await Admin.findOne({ schoolName: req.body.schoolName });
 
         if (existingAdminByEmail) {
-            res.send({ message: 'Email already exists' });
+            res.status(409).send({ message: 'Email already exists' });
         }
         else if (existingSchool) {
-            res.send({ message: 'School name already exists' });
+            res.status(409).send({ message: 'School name already exists' });
         }
         else {
             let result = await admin.save();
@@ -88,13 +89,13 @@ const adminLogIn = async (req, res) => {
                 admin.password = undefined;
                 res.send(admin);
             } else {
-                res.send({ message: "Invalid password" });
+                res.status(401).send({ message: "Invalid password" });
             }
         } else {
-            res.send({ message: "User not found" });
+            res.status(404).send({ message: "User not found" });
         }
     } else {
-        res.send({ message: "Email and password are required" });
+        res.status(400).send({ message: "Email and password are required" });
     }
 };
 
