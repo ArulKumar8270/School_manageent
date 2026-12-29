@@ -187,8 +187,8 @@ const studentAttendance = async (req, res) => {
 
         const existingAttendance = student.attendance.find(
             (a) =>
-                a.date.toDateString() === new Date(date).toDateString() &&
-                a.subName.toString() === subName
+                (a.date?new Date(a.date).toDateString():'') === new Date(date).toDateString() &&
+                (a.subName||'').toString() === subName
         );
 
         if (existingAttendance) {
@@ -196,7 +196,7 @@ const studentAttendance = async (req, res) => {
         } else {
             // Check if the student has already attended the maximum number of sessions
             const attendedSessions = student.attendance.filter(
-                (a) => a.subName.toString() === subName
+                (a) => (a.subName||'').toString() === subName
             ).length;
 
             if (attendedSessions >= subject.sessions) {
