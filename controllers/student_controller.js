@@ -25,7 +25,7 @@ const studentRegister = async (req, res) => {
 
             let result = await student.save();
 
-            result.password = undefined;
+            if (result) result.password = undefined;
             res.send(result);
         }
     } catch (err) {
@@ -139,7 +139,7 @@ const updateStudent = async (req, res) => {
             { $set: req.body },
             { new: true })
 
-        result.password = undefined;
+        if (result) result.password = undefined;
         res.send(result)
     } catch (error) {
         res.status(500).json(error);

@@ -18,7 +18,7 @@ const teacherRegister = async (req, res) => {
         else {
             let result = await teacher.save();
             await Subject.findByIdAndUpdate(teachSubject, { teacher: teacher._id });
-            result.password = undefined;
+            if (result) result.password = undefined;
             res.send(result);
         }
     } catch (err) {
@@ -36,7 +36,7 @@ const teacherLogIn = async (req, res) => {
                 teacher = await teacher.populate("school", "schoolName")
                 teacher = await teacher.populate("teachSclass", "sclassName")
                 teacher = await teacher.populate("teachSclasses", "sclassName")
-                teacher.password = undefined;
+                if (teacher) teacher.password = undefined;
                 res.send(teacher);
             } else {
                 res.send({ message: "Invalid password" });
@@ -76,7 +76,7 @@ const getTeacherDetail = async (req, res) => {
             .populate("teachSclass", "sclassName")
             .populate("teachSclasses", "sclassName");
         if (teacher) {
-            teacher.password = undefined;
+            if (teacher) teacher.password = undefined;
             res.send(teacher);
         }
         else {

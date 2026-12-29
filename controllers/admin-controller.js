@@ -28,7 +28,7 @@ const Complain = require('../models/complainSchema.js');
 //         }
 //         else {
 //             let result = await admin.save();
-//             result.password = undefined;
+//             if (result) result.password = undefined;
 //             res.send(result);
 //         }
 //     } catch (err) {
@@ -73,7 +73,7 @@ const adminRegister = async (req, res) => {
         }
         else {
             let result = await admin.save();
-            result.password = undefined;
+            if (result) result.password = undefined;
             res.send(result);
         }
     } catch (err) {
@@ -165,7 +165,7 @@ const updateAdmin = async (req, res) => {
             { $set: req.body },
             { new: true })
 
-        result.password = undefined;
+        if (result) result.password = undefined;
         res.send(result)
     } catch (error) {
         res.status(500).json(err);
